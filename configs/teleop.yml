@@ -1,0 +1,35 @@
+# RoboTwin_Touch teleoperation config.
+
+robotwin_root: ../RoboTwin           # RoboTwin checkout, relative to this project (or absolute); env ROBOTWIN_ROOT overrides
+task_config: demo_clean               # RoboTwin task config (scene, cameras, data types)
+data_name: touch_teleop               # output: <robotwin_root>/data/<data_name>/<task>/aloha_agilex/
+
+device:
+  # Touch X frame (x right, y up, z towards the operator) -> RoboTwin world (x right, y away from
+  # the robot base, z up), for an operator looking along +y like the head camera.
+  R_device_to_world: [[1, 0, 0],
+                      [0, 0, -1],
+                      [0, 1, 0]]
+  position_scale: 2.5         # robot metres per device metre (higher = more sensitive)
+  rotation_scale: 1.3         # robot radians per device radian
+
+control:
+  start_arm: right
+  max_linear_speed: 1.5       # m/s, TCP command speed limit (too low = fast moves get lost)
+  max_angular_speed: 5.0      # rad/s
+  max_joint_speed: 6.0        # rad/s per joint
+  max_cmd_deviation: 0.03     # m; the command may lead the real TCP by at most this
+  max_cmd_rot_deviation: 0.35 # rad
+  gripper_speed: 4.0          # gripper range (0 closed .. 1 open) per second
+
+force:
+  max_force: 2.0              # N (Touch X: 1.75 N continuous); keep low for long sessions
+  coupling_stiffness: 80.0    # N/m of TCP position error (x 0.03 m = 2.4 N when blocked)
+  contact_gain: 0.03          # N felt per N of simulated gripper contact force
+  # virtual weight of a held object: collision volume x density (RoboTwin's own masses are ~0)
+  weight_density: 700.0       # kg/m^3 (water 1000, wood ~600, plastic ~900-1200); 0 = off
+  weight_gain: 1.0            # N felt per N of estimated weight
+  weight_max: 1.2             # N
+
+viewer:
+  fovy_deg: 60                # head-camera view; cam_head itself is 37 (too tight to see both grippers)

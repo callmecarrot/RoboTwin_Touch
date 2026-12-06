@@ -1,0 +1,10 @@
+# build outputs (haptics/build.sh)
+haptics/libtouch_shim.so
+haptics/lib/
+
+# collected data / exported datasets
+lerobot_datasets/
+data/
+
+__pycache__/
+*.pyc
